@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 using namespace std;
-
+// Cloning done
 class Product {
 public:
     int id;
