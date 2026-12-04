@@ -9,15 +9,21 @@ public:
     string name;
     double price;
     int stock;
-
+     // Done
     // TODO: Complete constructor
     Product(int i, string n, double p, int s) {
-        // Your code here
+        id = i;
+        name = n;
+        price = p;
+        stock = s;
     }
-
+    // Done
     // TODO: Complete display method
     void display() {
-        // Your code here
+        cout << "ID: " << id << " | ";
+        cout << name << " | ";
+        cout << "Price: $" << price << " | ";
+        cout << "Stock: " << stock << endl;
     }
 };
 
@@ -25,10 +31,11 @@ class OrderItem {
 public:
     int productId;
     int quantity;
-
+    // Done
     // TODO: Complete constructor
     OrderItem(int pid, int qty) {
-        // Your code here
+        productId = pid;
+        quantity = qty;
     }
 };
 
@@ -38,15 +45,23 @@ public:
     string name;
     string email;
     vector<int> orderIds;
-
+    // Done
     // TODO: Complete constructor
     Customer(int i, string n, string e) {
-        // Your code here
+        id = i;
+        name = n;
+        email = e;
     }
 
     // TODO: Complete display method
     void display() {
-        // Your code here
+        cout << "Customer ID: " << id << " | " << "Name: " << name << endl;
+        cout << "Order History: ";
+        for( int i = 0; i < orderIds.size(); i++ )
+        {
+            cout << orderIds[i] << " ";
+        } 
+        cout << endl;
     }
 };
 
@@ -56,20 +71,38 @@ public:
     int customerId;
     vector<OrderItem> items;
     double total;
-
+    OrderItem item;
+    Product product;
+    // Done
     // TODO: Complete constructor
     Order(int i, int cid) {
-        // Your code here
+        id = i;
+        customerId = cid;
+        total = 0.0;
     }
-
+    // Done
     // TODO: Complete calculateTotal
     void calculateTotal(vector<Product>& products) {
-        // Your code here
+         total = 0.0;
+        for( int i = 0; i < items.size(); i++)
+        {
+            if( poduct.id == item.productId)
+            {
+                total += (item.quantity*product.price);
+                break;
+            }
+        }
     }
 
     // TODO: Complete display
     void display(vector<Product>& products) {
-        // Your code here
+        cout << "Order ID: " << id << " | " << "Customer: "
+             << customerId << " | " << "Total: $" << total << endl;
+
+        if( product.id == item.productId)
+            {
+                cout << "  - " <<product.name << "x" << item.quantity << " $" << product.price << endl;
+            }    
     }
 };
 
