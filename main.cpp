@@ -9,16 +9,14 @@ public:
     string name;
     double price;
     int stock;
-     // Done
-    // TODO: Complete constructor
+     
     Product(int i, string n, double p, int s) {
         id = i;
         name = n;
         price = p;
         stock = s;
     }
-    // Done
-    // TODO: Complete display method
+    
     void display() {
         cout << "ID: " << id << " | ";
         cout << name << " | ";
@@ -31,8 +29,7 @@ class OrderItem {
 public:
     int productId;
     int quantity;
-    // Done
-    // TODO: Complete constructor
+    
     OrderItem(int pid, int qty) {
         productId = pid;
         quantity = qty;
@@ -45,15 +42,13 @@ public:
     string name;
     string email;
     vector<int> orderIds;
-    // Done
-    // TODO: Complete constructor
+    
     Customer(int i, string n, string e) {
         id = i;
         name = n;
         email = e;
     }
 
-    // TODO: Complete display method
     void display() {
         cout << "Customer ID: " << id << " | " << "Name: " << name << endl;
         cout << "Order History: ";
@@ -71,40 +66,46 @@ public:
     int customerId;
     vector<OrderItem> items;
     double total;
-    OrderItem item;
-    Product product;
-    // Done
-    // TODO: Complete constructor
+
     Order(int i, int cid) {
         id = i;
         customerId = cid;
         total = 0.0;
     }
-    // Done
-    // TODO: Complete calculateTotal
+
     void calculateTotal(vector<Product>& products) {
          total = 0.0;
         for( int i = 0; i < items.size(); i++)
         {
-            if( poduct.id == item.productId)
+            for( int j =0; j < products.size(); j++)
             {
-                total += (item.quantity*product.price);
-                break;
+                if(items[i].productId == products[j].id)
+                {
+                    total += products[j].price * items[i].quantity;
+                    break;
+                }
             }
         }
     }
 
-    // TODO: Complete display
     void display(vector<Product>& products) {
         cout << "Order ID: " << id << " | " << "Customer: "
              << customerId << " | " << "Total: $" << total << endl;
-
-        if( product.id == item.productId)
+        
+        for( int i = 0; i < items.size(); i++)
+        {
+            for( int j =0; j < products.size(); j++)
             {
-                cout << "  - " <<product.name << "x" << item.quantity << " $" << product.price << endl;
-            }    
+                if(items[i].productId == products[j].id)
+                {
+                    cout << "  - " <<products[j].name << " (" << "x" << items[i].quantity << ")"<< 
+                                                         " @ $" << products[j].price << endl;
+                    break;
+                }
+            }
+        }
     }
-};
+}; 
 
 class ECommerceSystem {
 public:
@@ -115,32 +116,71 @@ public:
     int nextCustomerId = 1;
     int nextOrderId = 1;
 
-    // TODO: Complete addProduct
     void addProduct(string name, double price, int stock) {
-        // Your code here
+        Product newProduct(nextProductId, name, price, stock);
+        nextProductId++;
+        products.push_back(newProduct);
+        cout << "Added product: " << newProduct.name << endl;
     }
 
-    // TODO: Complete addCustomer
     void addCustomer(string name, string email) {
-        // Your code here
+        Customer newCustomer(nextCustomerId, name, email);
+        nextCustomerId++;
+        customers.push_back(newCustomer);
+        cout << "Added customer: " << newCustomer.name << endl;
     }
 
-    // TODO: Complete createOrder
     void createOrder(int customerId) {
-        // Your code here
+        Order newOrder(nextOrderId, customerId);
+        nextOrderId++;
+        orders.push_back(newOrder);
+        for(int i = 0; i < customers.size(); i++)
+        {
+            if( customers[i].id == customerId )
+            {
+                 customers[i].orderIds.push_back(newOrder.id);
+                 break;
+            }
+        }
+        cout << "Created order #" << newOrder.id << endl;
     }
 
     // TODO: Complete addToOrder
     void addToOrder(int orderId, int productId, int quantity) {
-        // Your code here
+        for( int i = 0; i < orders.size(); i++)
+        {
+            if(orders[i].id == orderId)
+            {
+                OrderItem newOrderItem(productId, quantity);
+                orders[i].items.push_back(newOrderItem);
+                cout << "Added product #" << newOrderItem.productId
+                     << " to order #" << orderId << endl;
+                return ;     
+            }
+        }
+        cout << "Order not found!" << endl;
     }
 
     void displayAll() {
         cout << "\n=== PRODUCTS ===" << endl;
+        for(int i = 0; i < products.size(); i++)
+        {
+            products[i].display();
+        }
 
         cout << "\n=== CUSTOMERS ===" << endl;
+        for(int i = 0; i < customers.size(); i++)
+        {
+            customers[i].display();
+        }
         
         cout << "\n=== ORDERS ===" << endl;
+        for(int i = 0; i < orders.size(); i++)
+        {
+            orders[i].calculateTotal(products);
+            orders[i].display(products);
+            cout << endl;
+        }
 
     }
 };
